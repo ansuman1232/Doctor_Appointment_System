@@ -14,7 +14,6 @@ export const createAppointment = async (req, res) => {
     // This strips any local timezone hours, minutes, or seconds sent by the client
     const dateOnlyString = new Date(date).toISOString().split('T')[0]; 
     const normalizedDate = new Date(`${dateOnlyString}T00:00:00.000Z`);
-    
         // 1. Check if the doctor is already booked for this specific date and slot
         const existingAppointment = await Appointment.findOne({
           doctorId,
@@ -78,7 +77,7 @@ export const createAppointment = async (req, res) => {
 
 export const  handelPatientAppointment= async (req,res)=>{
     let {appId,status,patientId,symptoms}=req.body
-    console.log(req.body)
+
     const io = req.app.get('socketio');
 
     let appointment=null;
@@ -108,7 +107,7 @@ export const  handelPatientAppointment= async (req,res)=>{
       message:`your New appointment request ${status} by doctor for symptoms: ${symptoms}`
     })
 
- if(appointment){console.log("hello",appointment.doctorId.toString());   io.to(appointment.doctorId.toString()).emit("pending_patient_appointment_update",appId)}
+ if(appointment){   io.to(appointment.doctorId.toString()).emit("pending_patient_appointment_update",appId)}
 
     res.status(200).json({"message":"Appointment status changed successfully"});
   }
@@ -141,7 +140,6 @@ export const getMyAppointments=async (req,res)=>{
   let {id}=req.params;
   try{
   let appointments=await Appointment.find({patientId:id});
-//  console.log(appointments)
   res.json({appointments})
   }
   catch(e){

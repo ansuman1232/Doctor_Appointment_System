@@ -14,7 +14,7 @@ let register=async (req, res) => {
   if (user) res.status(409).json({"msg":"user is present"}) //409 Conflict: Use this if a new user tries to sign up with a username or email that already exists.
   else {
 
-    let { email } = req.body;
+  
 
     let hash = await bcrypt.hash(password, 3);
     await User.insertOne({ name: username, password: hash, email, role: "patient" });
@@ -47,9 +47,9 @@ let login=  async (req, res) => {
 
     // Save refresh token in HttpOnly cookie
     res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: true,       
-      sameSite: 'strict', 
+      httpOnly: true,//: Stops client-side scripts (like JavaScript) from reading the cookie. This protects your token from Cross-Site Scripting (XSS) attacks.
+      secure: true, //: Forces the browser to send the cookie only over secure HTTPS connections, not regular HTTP.      
+      sameSite: 'strict',
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
 

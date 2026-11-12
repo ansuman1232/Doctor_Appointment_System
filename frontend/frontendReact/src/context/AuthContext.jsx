@@ -17,6 +17,12 @@ export const apiPrivate = axios.create({
     withCredentials: true, // Required to send and receive HttpOnly cookies
 });
 
+const refreshClient = axios.create({
+  baseURL: API_URL,
+  withCredentials: true,
+});
+
+
 export function AuthProvider({ children }) {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [accessToken, setAccessToken] = useState(null); // Keep strictly in memory
@@ -57,7 +63,7 @@ export function AuthProvider({ children }) {
                     prevRequest.sent = true;
                     try {
                         // Call refresh endpoint (browser automatically sends the HttpOnly cookie)
-                        const response = await apiPrivate.post('/refresh-token');
+                        const  response  = await refreshClient.post("/refresh");
                         const newAccessToken = response.data.accessToken;
                          
                         setAccessToken(newAccessToken);
