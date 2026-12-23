@@ -10,7 +10,7 @@ import {getUserNotifications,markNotificationsAsRead} from '../controller/notifi
 const router = express.Router()
 
 router.get('/', (req, res) => {
-  res.send('Hello World 2')
+  res.send('Hello World 1')
 })
 
 
