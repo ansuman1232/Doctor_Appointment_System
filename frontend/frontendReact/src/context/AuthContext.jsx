@@ -9,16 +9,16 @@ export const AuthContext = createContext({});
 
 // 1. Create custom Axios instances
 export const api = axios.create({
-    baseURL: "http://localhost:3000/api/v1",
+    baseURL: "https://doctor-appointment-system-df1w.onrender.com/api/v1",
 });
 
 export const apiPrivate = axios.create({
-    baseURL: "http://localhost:3000/api/v1",
+    baseURL: "https://doctor-appointment-system-df1w.onrender.com/api/v1",
     withCredentials: true, // Required to send and receive HttpOnly cookies
 });
 
 const refreshClient = axios.create({
-  baseURL: "http://localhost:3000/api/v1",
+  baseURL: "https://doctor-appointment-system-df1w.onrender.com/api/v1",
   withCredentials: true,
 });
 
