@@ -20,7 +20,7 @@ const { doctorId } = state;
  async function  clickHandler(){
 
     try{
-        let response=await axios.post("http://localhost:3000/api/v1/create_appointment", {doctorId,patientId:userId,date,slot, symptoms:reason})
+        let response=await axios.post("https://doctor-appointment-system-df1w.onrender.com/api/v1/create_appointment", {doctorId,patientId:userId,date,slot, symptoms:reason})
        setRes(response.data.message)
        console.log(response.data.message)
       }

@@ -3,7 +3,7 @@ import axios from "axios";
 import {useState,useEffect,useContext} from 'react';
 import { AuthContext } from "../context/AuthContext";
 import { io } from 'socket.io-client';
-const socket = io('http://localhost:3000/');
+const socket = io('https://doctor-appointment-system-df1w.onrender.com');
 
 
 function PatientAppointmentApproval(){
@@ -11,7 +11,7 @@ function PatientAppointmentApproval(){
    const {userId} =useContext(AuthContext);
     useEffect(()=>{
         async function fetchAllPendingAppointment(){
-            let res=await axios.get(`http://localhost:3000/api/v1/get-all-pending-appointment/${userId}`)
+            let res=await axios.get(`https://doctor-appointment-system-df1w.onrender.com/api/v1/get-all-pending-appointment/${userId}`)
      
             setAppointments(res.data.appointments);
             
@@ -47,7 +47,7 @@ function PatientAppointmentApproval(){
 
     const handleDecision=async (appId,status,patientId,symptoms)=>{
            try{
-             let res=await axios.post(`http://localhost:3000/api/v1/pending-appointment`,{appId,status,patientId,symptoms})
+             let res=await axios.post(`https://doctor-appointment-system-df1w.onrender.com/api/v1/pending-appointment`,{appId,status,patientId,symptoms})
            
 
            }catch(e){

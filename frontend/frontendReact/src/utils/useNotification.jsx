@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import axios from 'axios';
-const socket = io('http://localhost:3000/');
+const socket = io('https://doctor-appointment-system-df1w.onrender.com');
 
 export const useNotification = (userId) => {
   const [notifications, setNotifications] = useState([]);
@@ -14,7 +14,7 @@ export const useNotification = (userId) => {
   const fetchNotificationHistory = async () => {
     try {
       // Adjust this URL to match your backend notification route
-      const res = await axios.get(`http://localhost:3000/api/v1/notifications/${userId}`);
+      const res = await axios.get(`https://doctor-appointment-system-df1w.onrender.com/api/v1/notifications/${userId}`);
       setNotifications(res.data.notifications || res.data);
     } catch (err) {
       console.error("Failed to fetch notification history", err);
