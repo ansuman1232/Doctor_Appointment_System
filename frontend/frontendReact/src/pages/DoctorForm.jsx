@@ -32,7 +32,7 @@ const[contact,setContact]=useState('');
   const handleClick= async ()=>{
 
     try{
-    let response=await axios.post("http://localhost:3000/api/v1/create-doctor-application", {contact,userId,spec,cost,exp,quali,avail})
+    let response=await axios.post("https://doctor-appointment-system-df1w.onrender.com/api/v1/create-doctor-application", {contact,userId,spec,cost,exp,quali,avail})
    setRes(response.data.message)
    console.log(response.data.message)
   }

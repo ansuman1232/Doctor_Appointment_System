@@ -4,7 +4,7 @@ import axios from 'axios';
 import NavMenu from "../utils/NavMenu";
 import { io } from 'socket.io-client';
 import { AuthContext } from '../context/AuthContext';
-const socket = io('http://localhost:3000/');
+const socket = io('https://doctor-appointment-system-df1w.onrender.com');
 
 function DoctorAppointmentList(){
     const {userId}=useContext(AuthContext)
@@ -12,7 +12,7 @@ function DoctorAppointmentList(){
      
     useEffect(() => {
         
-        axios.get('http://localhost:3000/api/v1/admin/doctor-applications?status=pending')
+        axios.get('https://doctor-appointment-system-df1w.onrender.com/api/v1/admin/doctor-applications?status=pending')
           .then(res =>{ setApps([...res.data.arr]);});
       }, []);
 
@@ -27,7 +27,7 @@ function DoctorAppointmentList(){
 
       const handleDecision = async (id, decision) => {
         try {
-          await axios.put(`http://localhost:3000/api/v1/admin/doctor_applications/${id}`, { status: decision });
+          await axios.put(`https://doctor-appointment-system-df1w.onrender.com/api/v1/admin/doctor_applications/${id}`, { status: decision });
           
           setApps([...apps.filter(a => a._id !== id)]);
         } catch (err) {

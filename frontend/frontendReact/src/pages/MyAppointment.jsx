@@ -8,7 +8,7 @@ import NavMenu from "../utils/NavMenu.jsx";
    useEffect(()=>{
     async function fetch(){
        try{
-         let res= await axios.get(`http://localhost:3000/api/v1/my-appointment/${userId}`)
+         let res= await axios.get(`https://doctor-appointment-system-df1w.onrender.com/api/v1/my-appointment/${userId}`)
          console.log(res)
          setAppointments([...res.data.appointments])
          console.log(appointments.length)

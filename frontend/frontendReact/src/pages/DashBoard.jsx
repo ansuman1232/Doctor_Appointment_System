@@ -8,11 +8,11 @@ import NotificationImportantIcon from '@mui/icons-material/NotificationImportant
 import { AuthContext } from "../context/AuthContext.jsx";
 import { useNavigate } from "react-router";
 export const api = axios.create({
-    baseURL: "http://localhost:3000/api/v1",
+    baseURL: "https://doctor-appointment-system-df1w.onrender.com/api/v1",
 });
 
 import { io } from 'socket.io-client';
-const socket = io('http://localhost:3000/');
+const socket = io('https://doctor-appointment-system-df1w.onrender.com');
 
 function DashBoard() {
   const [data, setData] = useState([]);

@@ -16,7 +16,7 @@ function AIChat(){
    async function onSubmit(){
     try{
       setLoading(true)
-       let response=await axios.post("http://localhost:3000/api/v1/chatbot", {userInput})
+       let response=await axios.post("https://doctor-appointment-system-df1w.onrender.com/api/v1/chatbot", {userInput})
        console.log(response);
        setLoading(false)
        setRes(response.data)
