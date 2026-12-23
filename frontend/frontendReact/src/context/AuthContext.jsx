@@ -18,7 +18,7 @@ export const apiPrivate = axios.create({
 });
 
 const refreshClient = axios.create({
-  baseURL: API_URL,
+  baseURL: "http://localhost:3000/api/v1",
   withCredentials: true,
 });
 
