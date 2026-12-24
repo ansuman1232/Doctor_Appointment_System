@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Frontend Deploy
-        run: curl -fsS -X POST "${{ secrets.RENDER_FRONTEND_HOOK }}"
+        run: curl -fsS -X POST "${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}"
