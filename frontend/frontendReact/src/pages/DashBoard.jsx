@@ -271,7 +271,7 @@ function DashBoard() {
         {/* ── Doctors grid ── */}
         <main className="dash-body">
           <div className="section-header">
-            <span className="section-title">Find a Doctor</span>
+            <span className="section-title">Find Your Doctor</span>
             <span className="section-count">
               {data.filter(e => e.role === "doctor").length} specialists available
             </span>
